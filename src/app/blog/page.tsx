@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock3 } from "lucide-react";
 import { db } from "@/lib/db";
-import { Wordmark } from "@/components/brand";
+import { BrandMark } from "@/components/brand";
 import { estimateReadMinutes, formatBlogDate } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -22,89 +21,95 @@ export default async function BlogPage() {
     .catch(() => [] as const);
 
   return (
-    <main className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3 sm:px-8">
-          <Link href="/" aria-label="Apex01 home">
-            <Wordmark />
+    <div className="landing-gov min-h-screen">
+      <header className="border-b border-[var(--gov-line-strong)]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <Link href="/" className="inline-flex items-center gap-3" aria-label="Apex01 home">
+            <BrandMark size={36} className="shrink-0 grayscale contrast-125" />
+            <span className="inline-flex flex-col">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gov-muted)]">
+                Study Management System
+              </span>
+              <span className="text-2xl font-semibold tracking-tight text-[var(--gov-fg)]">Apex01</span>
+            </span>
           </Link>
-          <nav className="flex items-center gap-2 text-sm">
-            <Link href="/blog" className="rounded-lg px-3 py-1.5 font-medium text-foreground">
-              Blog
-            </Link>
-            <Link href="/login" className="rounded-lg px-3 py-1.5 text-muted hover:bg-surface hover:text-foreground">
-              Sign in
-            </Link>
-            <Link href="/signup" className="btn btn-primary btn-sm">
-              Get started
-            </Link>
+
+          <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <Link href="/#services" className="gov-link">Services</Link>
+            <Link href="/blog" className="gov-link font-medium">Blog</Link>
+            <Link href="/leaderboard" className="gov-link">Leaderboard</Link>
           </nav>
+
+          <div className="flex items-center gap-2">
+            <Link href="/login" className="gov-btn gov-btn-secondary">Sign in</Link>
+            <Link href="/signup" className="gov-btn gov-btn-primary">Create account</Link>
+          </div>
         </div>
       </header>
 
-      <section className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mb-10 max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-apex">Apex01 Blog</p>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Updates, guides, and study insights</h1>
-          <p className="mt-4 text-base leading-7 text-muted">
-            Read the latest posts, tips, and announcements from the Apex01 team.
-          </p>
-        </div>
+      <main id="main-content">
+        <section className="border-b border-[var(--gov-line)]">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+            <p className="gov-kicker">Public information</p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--gov-fg)] sm:text-4xl">Blog</h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--gov-muted)] sm:text-base">
+              Updates, guides, and announcements from Apex01.
+            </p>
+          </div>
+        </section>
 
-        {posts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-line px-6 py-16 text-center">
-            <p className="text-lg font-semibold">No posts published yet</p>
-            <p className="mt-2 text-sm text-muted">Check back soon for new updates and articles.</p>
+        <section>
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+            {posts.length === 0 ? (
+              <div className="gov-card px-6 py-12 text-center">
+                <p className="text-base font-semibold text-[var(--gov-fg)]">No posts published yet</p>
+                <p className="mt-2 text-sm text-[var(--gov-muted)]">Check back soon for new updates and articles.</p>
+              </div>
+            ) : (
+              <div className="divide-y divide-[var(--gov-line)] border-y border-[var(--gov-line)]">
+                {posts.map((post) => (
+                  <article key={post.id} className="py-6 sm:py-7">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs text-[var(--gov-muted)]">
+                          {formatBlogDate(post.publishedAt ?? post.createdAt)}
+                          <span className="px-2" aria-hidden="true">·</span>
+                          {estimateReadMinutes(post.content)} min read
+                          <span className="px-2" aria-hidden="true">·</span>
+                          {post.author?.name || "Apex01"}
+                        </p>
+                        <h2 className="mt-2 text-xl font-semibold tracking-tight text-[var(--gov-fg)]">
+                          <Link href={`/blog/${post.slug}`} className="gov-link">
+                            {post.title}
+                          </Link>
+                        </h2>
+                        {post.excerpt ? (
+                          <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--gov-muted)]">{post.excerpt}</p>
+                        ) : null}
+                      </div>
+                      <div className="shrink-0">
+                        <Link href={`/blog/${post.slug}`} className="gov-btn gov-btn-secondary">
+                          Read post
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
-        ) : (
-          <div className="grid gap-5 md:grid-cols-2">
-            {posts.map((post) => (
-              <article key={post.id} className="card group flex h-full flex-col overflow-hidden p-0">
-                {post.coverImage ? (
-                  <Link href={`/blog/${post.slug}`} className="block border-b border-line">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={post.coverImage}
-                      alt=""
-                      className="h-48 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                      loading="lazy"
-                    />
-                  </Link>
-                ) : null}
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar size={13} /> {formatBlogDate(post.publishedAt ?? post.createdAt)}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock3 size={13} /> {estimateReadMinutes(post.content)} min read
-                    </span>
-                  </div>
-                  <h2 className="text-xl font-semibold leading-snug tracking-tight">
-                    <Link href={`/blog/${post.slug}`} className="transition hover:text-apex">
-                      {post.title}
-                    </Link>
-                  </h2>
-                  {post.excerpt ? (
-                    <p className="mt-3 flex-1 text-sm leading-6 text-muted">{post.excerpt}</p>
-                  ) : (
-                    <p className="mt-3 flex-1 text-sm leading-6 text-muted">Read the full post for details.</p>
-                  )}
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-                    <p className="text-xs text-muted">By {post.author?.name || "Apex01"}</p>
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-apex hover:underline"
-                    >
-                      Read post <ArrowRight size={14} />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
+        </section>
+      </main>
+
+      <footer className="border-t border-[var(--gov-line-strong)] bg-[var(--gov-surface)]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[var(--gov-muted)] sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Apex01. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link href="/" className="gov-link">Home</Link>
+            <Link href="/blog" className="gov-link">Blog</Link>
           </div>
-        )}
-      </section>
-    </main>
+        </div>
+      </footer>
+    </div>
   );
 }

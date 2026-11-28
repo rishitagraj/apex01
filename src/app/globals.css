@@ -418,6 +418,13 @@ body {
   --gov-line-strong: #111111;
   --gov-surface: #f9fafb;
   --gov-focus: #1d4ed8;
+  /* Override app semantic tokens so theme-dependent components (markdown, etc.) render correctly */
+  --background: #ffffff;
+  --foreground: #111111;
+  --muted: #4b5563;
+  --line: #d1d5db;
+  --surface: #f3f4f6;
+  --card: #ffffff;
   background: var(--gov-bg);
   color: var(--gov-fg);
   color-scheme: light;

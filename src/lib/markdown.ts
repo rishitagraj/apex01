@@ -16,7 +16,7 @@ function renderInline(text: string): string {
   let s = escapeHtml(text);
   const code: string[] = [];
   s = s.replace(/`([^`]+)`/g, (_, c) => {
-    const i = code.push(`<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-apex">${c}</code>`) - 1;
+    const i = code.push(`<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-foreground">${c}</code>`) - 1;
     return `%%CODE${i}%%`;
   });
   s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
@@ -26,7 +26,7 @@ function renderInline(text: string): string {
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
     const href = sanitizeUrl(url);
     const external = /^https?:\/\//i.test(href);
-    return `<a href="${href}" class="text-apex underline underline-offset-2 hover:opacity-90"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`;
+    return `<a href="${href}" class="text-foreground underline underline-offset-2 hover:opacity-80"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
@@ -62,7 +62,7 @@ export function markdownToHtml(markdown: string): string {
       if (i < lines.length) i++;
       const lang = fence[1] ? ` data-lang="${escapeHtml(fence[1])}"` : "";
       out.push(
-        `<pre class="my-4 overflow-x-auto rounded-xl border border-line bg-[#0b0f1a] p-4 text-sm"${lang}><code class="font-mono text-slate-200">${codeLines.join("\n")}</code></pre>`,
+        `<pre class="my-4 overflow-x-auto border border-line bg-surface p-4 text-sm"${lang}><code class="font-mono text-foreground">${codeLines.join("\n")}</code></pre>`,
       );
       continue;
     }
@@ -104,7 +104,7 @@ export function markdownToHtml(markdown: string): string {
         i++;
       }
       out.push(
-        `<blockquote class="my-4 border-l-4 border-apex/60 pl-4 italic text-muted">${q.map((l) => renderInline(l)).join("<br/>")}</blockquote>`,
+        `<blockquote class="my-4 border-l-4 border-foreground/25 pl-4 italic text-muted">${q.map((l) => renderInline(l)).join("<br/>")}</blockquote>`,
       );
       continue;
     }
