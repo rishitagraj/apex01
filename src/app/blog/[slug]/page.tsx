@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
@@ -39,7 +39,7 @@ export default async function BlogPostPage({ params }: Props) {
       <header className="border-b border-[var(--gov-line-strong)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
           <Link href="/" className="inline-flex items-center gap-3" aria-label="Apex01 home">
-            <BrandMark size={36} className="shrink-0 grayscale contrast-125" />
+            <BrandMark size={36} className="shrink-0 " />
             <span className="inline-flex flex-col">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gov-muted)]">
                 Study Management System
@@ -64,7 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
       <main id="main-content">
         <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
           <Link href="/blog" className="gov-link text-sm text-[var(--gov-muted)]">
-            ← Back to blog
+            â† Back to blog
           </Link>
 
           <header className="mt-6 border-b border-[var(--gov-line)] pb-6">
@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           <footer className="mt-12 border-t border-[var(--gov-line)] pt-6">
             <Link href="/blog" className="gov-link text-sm font-medium">
-              ← More posts
+              â† More posts
             </Link>
           </footer>
         </article>
@@ -112,7 +112,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <footer className="border-t border-[var(--gov-line-strong)] bg-[var(--gov-surface)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[var(--gov-muted)] sm:px-6 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Apex01. All rights reserved.</p>
+          <p>Â© {new Date().getFullYear()} Apex01. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/" className="gov-link">Home</Link>
             <Link href="/blog" className="gov-link">Blog</Link>
@@ -122,3 +122,4 @@ export default async function BlogPostPage({ params }: Props) {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { BrandMark } from "@/components/brand";
@@ -25,7 +25,7 @@ export default async function BlogPage() {
       <header className="border-b border-[var(--gov-line-strong)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
           <Link href="/" className="inline-flex items-center gap-3" aria-label="Apex01 home">
-            <BrandMark size={36} className="shrink-0 grayscale contrast-125" />
+            <BrandMark size={36} className="shrink-0 " />
             <span className="inline-flex flex-col">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gov-muted)]">
                 Study Management System
@@ -73,9 +73,9 @@ export default async function BlogPage() {
                       <div className="min-w-0 flex-1">
                         <p className="text-xs text-[var(--gov-muted)]">
                           {formatBlogDate(post.publishedAt ?? post.createdAt)}
-                          <span className="px-2" aria-hidden="true">·</span>
+                          <span className="px-2" aria-hidden="true">Â·</span>
                           {estimateReadMinutes(post.content)} min read
-                          <span className="px-2" aria-hidden="true">·</span>
+                          <span className="px-2" aria-hidden="true">Â·</span>
                           {post.author?.name || "Apex01"}
                         </p>
                         <h2 className="mt-2 text-xl font-semibold tracking-tight text-[var(--gov-fg)]">
@@ -103,7 +103,7 @@ export default async function BlogPage() {
 
       <footer className="border-t border-[var(--gov-line-strong)] bg-[var(--gov-surface)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[var(--gov-muted)] sm:px-6 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Apex01. All rights reserved.</p>
+          <p>Â© {new Date().getFullYear()} Apex01. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/" className="gov-link">Home</Link>
             <Link href="/blog" className="gov-link">Blog</Link>
@@ -113,3 +113,4 @@ export default async function BlogPage() {
     </div>
   );
 }
+

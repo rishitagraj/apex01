@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { BrandMark } from "@/components/brand";
@@ -24,7 +24,7 @@ export function LandingPage({
       <header className="border-b border-[var(--gov-line-strong)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
           <Link href="/" className="inline-flex items-center gap-3" aria-label="Apex01 home">
-            <BrandMark size={36} className="shrink-0 grayscale contrast-125" />
+            <BrandMark size={36} className="shrink-0 " />
             <span className="inline-flex flex-col">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gov-muted)]">
                 Study Management System
@@ -63,7 +63,7 @@ export function LandingPage({
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2">
-              <BrandMark size={24} className="shrink-0 grayscale contrast-125" />
+              <BrandMark size={24} className="shrink-0 " />
               <p className="text-sm font-semibold text-[var(--gov-fg)]">Apex01</p>
             </div>
             <p className="mt-2 max-w-sm text-sm leading-6 text-[var(--gov-muted)]">
@@ -88,7 +88,7 @@ export function LandingPage({
         </div>
         <div className="border-t border-[var(--gov-line)]">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[var(--gov-muted)] sm:px-6 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Apex01. All rights reserved.</p>
+            <p>Â© {new Date().getFullYear()} Apex01. All rights reserved.</p>
             <p>Accessibility and service information available on request.</p>
           </div>
         </div>
@@ -96,3 +96,4 @@ export function LandingPage({
     </div>
   );
 }
+
