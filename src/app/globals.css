@@ -409,3 +409,105 @@ body {
     font-size: 11px;
   }
 }
+/* ---------- Landing page: government/minimal B&W theme (scoped) ---------- */
+.landing-gov {
+  --gov-bg: #ffffff;
+  --gov-fg: #111111;
+  --gov-muted: #4b5563;
+  --gov-line: #d1d5db;
+  --gov-line-strong: #111111;
+  --gov-surface: #f9fafb;
+  --gov-focus: #1d4ed8;
+  background: var(--gov-bg);
+  color: var(--gov-fg);
+  color-scheme: light;
+}
+
+.landing-gov .gov-skip:focus {
+  outline: 2px solid var(--gov-focus);
+  outline-offset: 2px;
+}
+
+.landing-gov .gov-link {
+  color: var(--gov-fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease, color 160ms ease;
+}
+.landing-gov .gov-link:hover {
+  text-decoration-color: var(--gov-fg);
+}
+.landing-gov .gov-link:focus-visible,
+.landing-gov .gov-btn:focus-visible,
+.landing-gov a:focus-visible,
+.landing-gov button:focus-visible {
+  outline: 2px solid var(--gov-focus);
+  outline-offset: 2px;
+}
+
+.landing-gov .gov-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--gov-line-strong);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.landing-gov .gov-btn-primary {
+  background: var(--gov-fg);
+  color: #ffffff;
+}
+.landing-gov .gov-btn-primary:hover {
+  background: #2b2b2b;
+}
+.landing-gov .gov-btn-secondary {
+  background: transparent;
+  color: var(--gov-fg);
+}
+.landing-gov .gov-btn-secondary:hover {
+  background: var(--gov-surface);
+}
+
+.landing-gov .gov-rule {
+  border-top: 1px solid var(--gov-line);
+}
+.landing-gov .gov-card {
+  border: 1px solid var(--gov-line);
+  background: #ffffff;
+}
+.landing-gov .gov-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gov-muted);
+}
+
+@keyframes gov-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.landing-gov .gov-fade-up {
+  animation: gov-fade-up 420ms ease-out both;
+}
+.landing-gov .gov-fade-delay-1 { animation-delay: 60ms; }
+.landing-gov .gov-fade-delay-2 { animation-delay: 120ms; }
+.landing-gov .gov-fade-delay-3 { animation-delay: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-gov .gov-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .landing-gov .gov-link,
+  .landing-gov .gov-btn {
+    transition: none !important;
+  }
+}

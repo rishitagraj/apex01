@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Wordmark } from "@/components/brand";
 import { LandingHero } from "./landing-hero";
 import { LandingSections, type LandingStats } from "./landing-sections";
 
@@ -14,92 +12,86 @@ export function LandingPage({
   stats: LandingStats;
 }) {
   return (
-    <main className="relative flex-1 overflow-x-clip">
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="aurora-blob absolute -top-48 left-1/2 h-[600px] w-[860px] -translate-x-1/2 rounded-full bg-apex/20 blur-[140px]" />
-        <div
-          className="aurora-blob absolute right-[-12%] top-[24%] h-[400px] w-[400px] rounded-full bg-apex2/20 blur-[130px]"
-          style={{ animationDelay: "-8s", animationDuration: "26s" }}
-        />
-        <div
-          className="aurora-blob absolute left-[-10%] top-[68%] h-[440px] w-[440px] rounded-full bg-apex/15 blur-[140px]"
-          style={{ animationDelay: "-14s", animationDuration: "30s" }}
-        />
-        <div className="landing-grid absolute inset-0" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-background" />
-      </div>
+    <div className="landing-gov min-h-screen">
+      <a
+        href="#main-content"
+        className="gov-skip sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-black"
+      >
+        Skip to main content
+      </a>
 
-      <header className="sticky top-3 z-40 mx-auto w-[min(100%-1.5rem,72rem)]">
-        <nav className="flex items-center justify-between gap-3 rounded-2xl border border-line/80 bg-card/70 px-4 py-2.5 backdrop-blur-xl">
-          <Link href="/" aria-label="Apex01 — home">
-            <Wordmark />
+      <header className="border-b border-[var(--gov-line-strong)]">
+        <div className="border-b border-[var(--gov-line)] bg-[var(--gov-surface)]">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 text-xs text-[var(--gov-muted)] sm:px-6">
+            <p>Official study platform information and services</p>
+            <p className="hidden sm:block">Apex01 Public Portal</p>
+          </div>
+        </div>
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <Link href="/" className="inline-flex flex-col" aria-label="Apex01 home">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gov-muted)]">
+              Study Management System
+            </span>
+            <span className="text-2xl font-semibold tracking-tight text-[var(--gov-fg)]">
+              Apex01
+            </span>
           </Link>
 
-          <div className="hidden items-center gap-1 text-sm text-muted md:flex">
-            <a
-              href="#features"
-              className="rounded-lg px-3 py-1.5 transition hover:bg-surface hover:text-foreground"
-            >
-              Features
-            </a>
-            <a
-              href="#how"
-              className="rounded-lg px-3 py-1.5 transition hover:bg-surface hover:text-foreground"
-            >
-              How it works
-            </a>
-            <Link
-              href="/blog"
-              className="rounded-lg px-3 py-1.5 transition hover:bg-surface hover:text-foreground"
-            >
-              Blog
-            </Link>
-            <Link
-              href="/leaderboard"
-              className="rounded-lg px-3 py-1.5 transition hover:bg-surface hover:text-foreground"
-            >
-              Leaderboard
-            </Link>
-          </div>
+          <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <a href="#services" className="gov-link">Services</a>
+            <a href="#how-it-works" className="gov-link">How it works</a>
+            <a href="#statistics" className="gov-link">Statistics</a>
+            <Link href="/blog" className="gov-link">Blog</Link>
+            <Link href="/leaderboard" className="gov-link">Leaderboard</Link>
+          </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/login" className="btn btn-ghost hidden sm:inline-flex">
+            <Link href="/login" className="gov-btn gov-btn-secondary">
               Sign in
             </Link>
-            <Link
-              href={signedIn ? "/dashboard" : "/signup"}
-              className="btn btn-primary btn-shine"
-            >
-              {signedIn ? "Dashboard" : "Get started"}
-              <ArrowRight size={15} />
+            <Link href={signedIn ? "/dashboard" : "/signup"} className="gov-btn gov-btn-primary">
+              {signedIn ? "Open dashboard" : "Create account"}
             </Link>
           </div>
-        </nav>
+        </div>
       </header>
 
-      <LandingHero signedIn={signedIn} />
-      <LandingSections stats={stats} />
+      <main id="main-content">
+        <LandingHero signedIn={signedIn} />
+        <LandingSections stats={stats} />
+      </main>
 
-      <footer className="relative border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted sm:flex-row">
-          <Wordmark />
-          <div className="flex items-center gap-5">
-            <Link href="/blog" className="transition hover:text-foreground">
-              Blog
-            </Link>
-            <Link href="/leaderboard" className="transition hover:text-foreground">
-              Leaderboard
-            </Link>
-            <Link href="/login" className="transition hover:text-foreground">
-              Sign in
-            </Link>
-            <Link href="/signup" className="transition hover:text-foreground">
-              Create account
-            </Link>
+      <footer className="border-t border-[var(--gov-line-strong)] bg-[var(--gov-surface)]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
+          <div>
+            <p className="text-sm font-semibold text-[var(--gov-fg)]">Apex01</p>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-[var(--gov-muted)]">
+              A public-facing study planning and focus platform. This page provides an overview of available services and information.
+            </p>
           </div>
-          <p>© {new Date().getFullYear()} Apex01. Built for focused minds.</p>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--gov-muted)]">Information</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/blog" className="gov-link">Blog</Link></li>
+              <li><Link href="/leaderboard" className="gov-link">Leaderboard</Link></li>
+              <li><a href="#services" className="gov-link">Services</a></li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--gov-muted)]">Account</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/login" className="gov-link">Sign in</Link></li>
+              <li><Link href="/signup" className="gov-link">Create account</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-[var(--gov-line)]">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[var(--gov-muted)] sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} Apex01. All rights reserved.</p>
+            <p>Accessibility and service information available on request.</p>
+          </div>
         </div>
       </footer>
-    </main>
+    </div>
   );
 }
