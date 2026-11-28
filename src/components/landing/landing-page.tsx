@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/brand";
 import { LandingHero } from "./landing-hero";
 import { LandingSections, type LandingStats } from "./landing-sections";
 
@@ -21,19 +22,16 @@ export function LandingPage({
       </a>
 
       <header className="border-b border-[var(--gov-line-strong)]">
-        <div className="border-b border-[var(--gov-line)] bg-[var(--gov-surface)]">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 text-xs text-[var(--gov-muted)] sm:px-6">
-            <p>Official study platform information and services</p>
-            <p className="hidden sm:block">Apex01 Public Portal</p>
-          </div>
-        </div>
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <Link href="/" className="inline-flex flex-col" aria-label="Apex01 home">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gov-muted)]">
-              Study Management System
-            </span>
-            <span className="text-2xl font-semibold tracking-tight text-[var(--gov-fg)]">
-              Apex01
+          <Link href="/" className="inline-flex items-center gap-3" aria-label="Apex01 home">
+            <BrandMark size={36} className="shrink-0 grayscale contrast-125" />
+            <span className="inline-flex flex-col">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--gov-muted)]">
+                Study Management System
+              </span>
+              <span className="text-2xl font-semibold tracking-tight text-[var(--gov-fg)]">
+                Apex01
+              </span>
             </span>
           </Link>
 
@@ -64,7 +62,10 @@ export function LandingPage({
       <footer className="border-t border-[var(--gov-line-strong)] bg-[var(--gov-surface)]">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <p className="text-sm font-semibold text-[var(--gov-fg)]">Apex01</p>
+            <div className="flex items-center gap-2">
+              <BrandMark size={24} className="shrink-0 grayscale contrast-125" />
+              <p className="text-sm font-semibold text-[var(--gov-fg)]">Apex01</p>
+            </div>
             <p className="mt-2 max-w-sm text-sm leading-6 text-[var(--gov-muted)]">
               A public-facing study planning and focus platform. This page provides an overview of available services and information.
             </p>
